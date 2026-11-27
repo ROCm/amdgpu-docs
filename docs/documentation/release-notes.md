@@ -18,8 +18,8 @@ More robust memory allocation under heavy stress on MI100/MI200/MI300/MI350-seri
 
 ### Reliability, serviceability, and RAS
 
-- **Updated MI350 platform security firmware (PSP SOS 00.45.00.35)**: Includes a security hardening fix for SR-IOV virtual-function handling.
-- **Updated MI300-series VCN firmware (152141888.0)**: Includes a fix for video-engine timeouts seen on MI325X systems running video decode workloads.
+- **Updated MI350 platform security firmware** (PSP SOS 00.45.00.35): Includes a security hardening fix for SR-IOV virtual-function handling.
+- **Updated MI300-series VCN firmware** (152141888.0): Includes a fix for video-engine timeouts seen on MI325X systems running video decode workloads.
 
 ## Resolved issues
 
@@ -30,4 +30,3 @@ The following issues have been resolved in this release:
 - Resolved insufficient validation of a virtual-function identifier in MI350 platform security firmware SR-IOV ring save and restore handling. A privileged host-side caller could previously reach memory outside the intended table.
 - Resolved a performance regression on MI325X where every KFD memory map triggered a full compute TLB invalidation. The regression affected pinned-memory workloads such as rocDecode feeding training pipelines. Per-map cost on affected systems roughly halved in internal measurements.
 - Resolved a driver load failure on systems using the VAST NFS client. The driver now loads and GPUs initialize correctly.
-
