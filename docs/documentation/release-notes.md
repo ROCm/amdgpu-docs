@@ -18,8 +18,13 @@ More robust memory allocation under heavy stress on MI100/MI200/MI300/MI350-seri
 
 ### Reliability, serviceability, and RAS
 
-- **Updated MI350 platform security firmware** (PSP SOS 00.45.00.35): Includes a security hardening fix for SR-IOV virtual-function handling.
-- **Updated MI300-series VCN firmware** (152141888.0): Includes a fix for video-engine timeouts seen on MI325X systems running video decode workloads.
+- **Updated MI350 platform security firmware** (PSP SOS 00.45.00.35): 
+
+    Includes a security hardening fix for SR-IOV virtual-function handling.
+
+- **Updated MI300-series VCN firmware** (152141888.0): 
+
+    Includes a fix for video-engine timeouts seen on MI325X systems running video decode workloads.
 
 ## Resolved issues
 
