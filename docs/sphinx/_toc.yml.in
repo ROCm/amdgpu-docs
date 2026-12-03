@@ -59,19 +59,45 @@ subtrees:
       title: GPU virtualization
       subtrees:
       - entries:
-        - file: virtualization/esxi/mi350p/index.rst
-          title: AMD Instinct MI350P on VMware ESXi
+        - file: virtualization/esxi/passthrough/index.rst
+          title: GPU passthrough on VMware ESXi
           subtrees:
           - entries:
-            - file: virtualization/esxi/mi350p/overview.rst
+            - file: virtualization/esxi/passthrough/overview.rst
               title: Passthrough overview
-            - file: virtualization/esxi/mi350p/host-setup.rst
+            - file: virtualization/esxi/passthrough/host-setup.rst
               title: ESXi host setup
-            - file: virtualization/esxi/mi350p/ubuntu-guest-setup.rst
+            - file: virtualization/esxi/passthrough/ubuntu-guest-setup.rst
               title: Ubuntu 24.04 guest setup
-            - file: virtualization/esxi/mi350p/install-rocm.rst
+            - file: virtualization/esxi/passthrough/install-rocm.rst
               title: Install ROCm and the AMD GPU driver
-            - file: virtualization/esxi/mi350p/external-resources.rst
+            - file: virtualization/esxi/passthrough/known-issues.rst
+              title: Known issues
+            - file: virtualization/esxi/passthrough/external-resources.rst
+              title: External resources
+        - file: virtualization/kvm/passthrough/index.rst
+          title: GPU passthrough on KVM
+          subtrees:
+          - entries:
+            - file: virtualization/kvm/passthrough/overview.rst
+              title: Passthrough overview
+            - file: virtualization/kvm/passthrough/host-setup.rst
+              title: Host setup
+            - file: virtualization/kvm/passthrough/install-packages.rst
+              title: Install libvirt, KVM, and QEMU
+            - file: virtualization/kvm/passthrough/ubuntu-guest-setup.rst
+              title: Ubuntu 24.04 guest setup
+            - file: virtualization/kvm/passthrough/rhel-guest-setup.rst
+              title: RHEL 9.4 guest setup
+            - file: virtualization/kvm/passthrough/gpu-passthrough.rst
+              title: GPU passthrough
+            - file: virtualization/kvm/passthrough/install-rocm.rst
+              title: Install ROCm and the AMD GPU driver
+            - file: virtualization/kvm/passthrough/performance-tuning.rst
+              title: NUMA and hugepage tuning
+            - file: virtualization/kvm/passthrough/known-issues.rst
+              title: Known issues
+            - file: virtualization/kvm/passthrough/external-resources.rst
               title: External resources
   - caption: Conceptual
     entries:
