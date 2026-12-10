@@ -25,11 +25,11 @@ Use the following command to check the installation of the AMD GPU Driver (amdgp
 
         .. code-block:: bash
 
-            amdgpu/7.2.3-2428518.26.04, 7.0.0-30-generic, x86_64: installed (Original modules exist)
+            amdgpu/7.2.3-2437916.26.04, 7.0.0-30-generic, x86_64: installed (Original modules exist)
 
         - ``amdgpu``: dkms module name
         - ``7.2.3``: amdgpu driver version
-        - ``2428518``: amdgpu driver build number
+        - ``2437916``: amdgpu driver build number
         - ``26.04``: distro version
         - ``7.0.0-30-generic``: kernel version of dkms build
         - ``installed``: dkms status; ``installed`` indicates successful installation of the amdgpu driver
@@ -44,11 +44,11 @@ Use the following command to check the installation of the AMD GPU Driver (amdgp
 
         .. code-block:: bash
 
-            amdgpu/7.2.3-2428518.24.04, 6.12.107+deb13-amd64, x86_64: installed (Original modules exist)
+            amdgpu/7.2.3-2437916.24.04, 6.12.107+deb13-amd64, x86_64: installed (Original modules exist)
 
         - ``amdgpu``: dkms module name
         - ``7.2.3``: amdgpu driver version
-        - ``2428518``: amdgpu driver build number
+        - ``2437916``: amdgpu driver build number
         - ``24.04``: distro version
         - ``6.12.107+deb13-amd64``: kernel version of dkms build
         - ``installed``: dkms status; ``installed`` indicates successful installation of the amdgpu driver
@@ -63,11 +63,11 @@ Use the following command to check the installation of the AMD GPU Driver (amdgp
 
         .. code-block:: bash
 
-            amdgpu/7.2.3-2428518.el10, 6.12.0-264.16.1.el10_3.x86_64, x86_64: installed (Original modules exist)
+            amdgpu/7.2.3-2437916.el10, 6.12.0-264.16.1.el10_3.x86_64, x86_64: installed (Original modules exist)
 
         - ``amdgpu``: dkms module name
         - ``7.2.3``: amdgpu driver version
-        - ``2428518``: amdgpu driver build number
+        - ``2437916``: amdgpu driver build number
         - ``el10``: distro version
         - ``6.12.0-264.16.1.el10_3.x86_64``: kernel version of dkms build
         - ``installed``: dkms status; ``installed`` indicates successful installation of the amdgpu driver
@@ -82,11 +82,11 @@ Use the following command to check the installation of the AMD GPU Driver (amdgp
 
         .. code-block:: bash
 
-            amdgpu/7.2.3-2428518.el10, 6.12.0-208.112.5.el10uek.x86_64, x86_64: installed (Original modules exist)
+            amdgpu/7.2.3-2437916.el10, 6.12.0-208.112.5.el10uek.x86_64, x86_64: installed (Original modules exist)
 
         - ``amdgpu``: dkms module name
         - ``7.2.3``: amdgpu driver version
-        - ``2428518``: amdgpu driver build number
+        - ``2437916``: amdgpu driver build number
         - ``el10``: distro version
         - ``6.12.0-208.112.5.el10uek.x86_64``: kernel version of dkms build
         - ``installed``: dkms status; ``installed`` indicates successful installation of the amdgpu driver
@@ -101,11 +101,11 @@ Use the following command to check the installation of the AMD GPU Driver (amdgp
 
         .. code-block:: bash
 
-            amdgpu/7.2.3-2428518.el9, 5.14.0-687.61.1.el9_8.x86_64, x86_64: installed
+            amdgpu/7.2.3-2437916.el9, 5.14.0-687.61.1.el9_8.x86_64, x86_64: installed
 
         - ``amdgpu``: dkms module name
         - ``7.2.3``: amdgpu driver version
-        - ``2428518``: amdgpu driver build number
+        - ``2437916``: amdgpu driver build number
         - ``el9``: distro version
         - ``5.14.0-687.61.1.el9_8.x86_64``: kernel version of dkms build
         - ``installed``: dkms status; ``installed`` indicates successful installation of the amdgpu driver
@@ -120,11 +120,11 @@ Use the following command to check the installation of the AMD GPU Driver (amdgp
 
         .. code-block:: bash
 
-            amdgpu/7.2.3-2428518, 6.12.0-160100.8-default, x86_64: installed (Original modules exist)
+            amdgpu/7.2.3-2437916, 6.12.0-160100.8-default, x86_64: installed (Original modules exist)
 
         - ``amdgpu``: dkms module name
         - ``7.2.3``: amdgpu driver version
-        - ``2428518``: amdgpu driver build number
+        - ``2437916``: amdgpu driver build number
         - ``6.12.0-160100.8-default``: kernel version of dkms build
         - ``installed``: dkms status; ``installed`` indicates successful installation of the amdgpu driver
 
