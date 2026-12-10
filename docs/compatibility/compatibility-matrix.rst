@@ -52,8 +52,23 @@ See `Hardware support <https://rocm.docs.amd.com/en/latest/about/release-notes.h
 Virtualization
 ===============
 
-GPU passthrough on VMware ESXi is documented for AMD Instinct MI350P GPUs. The validated stack includes VMware ESXi 9.x (validated on ESXi 9.1), an Ubuntu 24.04 guest, and the AMDGPU driver and ROCm software stack installed in the guest after passthrough.
+For supported hypervisor, host OS, guest OS, and SR-IOV configuration combinations, see `GPU virtualization support <https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html#gpu-virtualization-support>`_ in the ROCm compatibility matrix. Use the setup guides below by virtualization technology. Do not use the MxGPU (SR-IOV) driver guides for full-device PCI passthrough, or the reverse.
 
-For setup instructions, see :doc:`AMD Instinct MI350P on VMware ESXi <../virtualization/esxi/mi350p/index>`.
+Passthrough
+-----------
 
-For bare-metal GPU partitioning, see :doc:`GPU Partitioning <../gpu-partitioning/index>`.
+Passthrough assigns the physical GPU (or an entire xGMI hive, where required) to a single virtual machine. No GPU-IOV Module (GIM) driver is required on the host for these workflows. After the guest boots and sees the GPU with ``lspci``, install the AMDGPU driver and ROCm in the guest using the standard installation docs for that OS.
+
+- **VMware ESXi (DirectPath I/O):** :doc:`GPU passthrough on VMware ESXi <../virtualization/esxi/passthrough/index>` — MI350P, MI350X, and MI355X on ESXi 9.x (validated on ESXi 9.1) with an Ubuntu 24.04 guest.
+- **KVM/QEMU (VFIO):** :doc:`GPU passthrough on KVM <../virtualization/kvm/passthrough/index>` — MI210, MI300X, MI325X, MI350P, MI350X, and MI355X with Ubuntu 24.04 and RHEL 9.4 guest examples.
+
+SR-IOV (MxGPU)
+--------------
+
+SR-IOV shares a GPU across virtual machines using virtual functions (VFs). Supported configurations require the GIM driver. See the `AMD Instinct Virtualization Driver <https://instinct.docs.amd.com/projects/virt-drv/en/latest/>`_ documentation to get started.
+
+Related topics
+--------------
+
+- :doc:`AMD GPU virtualization <../virtualization/index>` — hub for choosing ESXi passthrough, KVM passthrough, or SR-IOV.
+- :doc:`GPU Partitioning <../gpu-partitioning/index>` — bare-metal compute and memory partitioning (also used in some passthrough and SR-IOV deployments; see the ROCm matrix).

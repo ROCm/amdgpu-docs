@@ -1,8 +1,8 @@
 .. meta::
-   :description: Create and configure an Ubuntu 24.04 virtual machine on ESXi for MI350P GPU passthrough, including MMIO sizing and PCI device assignment.
-   :keywords: AMD, MI350P, ESXi, Ubuntu 24.04, guest setup, MMIO, PCI passthrough, DirectPath I/O, virtual machine
+   :description: Create and configure an Ubuntu 24.04 virtual machine on ESXi for Instinct GPU passthrough, including MMIO sizing and PCI device assignment.
+   :keywords: AMD, Instinct, ESXi, Ubuntu 24.04, guest setup, MMIO, PCI passthrough, DirectPath I/O, virtual machine, MI350P, MI350X, MI355X, XGMI
 
-Ubuntu 24.04 guest setup for MI350P passthrough
+Ubuntu 24.04 guest setup for GPU passthrough
 =================================================
 
 Setting up Ubuntu 24.04 as a virtual machine in ESXi with GPU passthrough requires specific configuration steps to ensure proper performance and device recognition. This section covers VM creation, system requirements, guest operating system preparation, MMIO passthrough parameters, and GPU assignment.
@@ -141,7 +141,7 @@ After installation completes, verify the installation is working as expected. Th
 Pre-configure the guest before GPU assignment
 ----------------------------------------------
 
-Before you assign MI350P GPUs to the VM, apply the following guest configuration steps.
+Before you assign Instinct GPUs to the VM, apply the following guest configuration steps.
 
 Blacklist conflicting drivers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -168,7 +168,7 @@ Then update the initramfs:
 Disable the GUI (desktop image only)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If you used the desktop image variant for Ubuntu, disable the graphical user interface (GUI). The MI350P does not support a graphical desktop in this passthrough configuration, and disabling the GUI removes error messages when loading the amdgpu driver later.
+If you used the desktop image variant for Ubuntu, disable the graphical user interface (GUI). Supported Instinct GPUs in this passthrough configuration do not use a graphical desktop, and disabling the GUI removes error messages when loading the amdgpu driver later.
 
 .. warning::
    After you run these commands, the GUI will no longer be usable in the ESXi web UI console view for the VM.
@@ -209,11 +209,16 @@ The value of ``pciPassthru.64bitMMIOSizeGB`` depends on the application-specific
 
    pciPassthru.64bitMMIOSizeGB = B × N
 
-where **B** is the per-GPU VRAM BAR size in GB and **N** is the number of assigned GPUs.
+where **B** is the per-GPU VRAM BAR size in GB and **N** is the number of GPUs assigned to **this** virtual machine.
 
-For the MI350P and MI350X, **B = 512 GB**. The following table shows example values:
+GPU assignment rules depend on the product. See :ref:`esxi-passthrough-supported-gpus` for details:
 
-.. list-table:: MMIO aperture sizing examples (MI350P and MI350X)
+- **MI350P:** You can assign a single GPU to a VM even when the host has four or eight GPUs. In that case, use **N = 1**. Other GPUs can remain on the host or go to different VMs.
+- **MI350X and MI355X:** GPUs are connected with Infinity Fabric (xGMI) in a hive. Assign **all** GPUs in the system to one VM, and set **N** to that full count (for example, **N = 8** for an eight-GPU hive).
+
+For supported MI350P, MI350X, and MI355X GPUs, **B = 512 GB**. The following table shows example values for different numbers of GPUs assigned to **one** VM:
+
+.. list-table:: MMIO aperture sizing examples (B = 512 GB)
    :header-rows: 1
    :widths: 30 40 30
 
@@ -230,24 +235,27 @@ For the MI350P and MI350X, **B = 512 GB**. The following table shows example val
      - 512 × 1
      - ``512``
 
+.. note::
+   The **N = 1** and **N = 4** examples apply to MI350P when you assign a subset of host GPUs to the VM. For MI350X and MI355X hives, use the full GPU count for **N**.
+
 .. figure:: ../../images/mi350p-esxi-vm-mmio-parameters.png
    :alt: VM advanced configuration showing pciPassthru MMIO parameters
    :align: center
    :width: 800px
    :name: mi350p-esxi-vm-mmio-parameters
 
-   Advanced VM configuration parameters for GPU passthrough. Add ``pciPassthru.use64bitMMIO = TRUE`` and set ``pciPassthru.64bitMMIOSizeGB`` to **B × N** (for example, ``4096`` for eight MI350P GPUs). The example screenshot shows a single-GPU configuration with ``64bitMMIOSizeGB = 1024``.
+   Advanced VM configuration parameters for GPU passthrough. Add ``pciPassthru.use64bitMMIO = TRUE`` and set ``pciPassthru.64bitMMIOSizeGB`` to **B × N** (for example, ``4096`` when eight GPUs with B = 512 are assigned to the VM). The example screenshot shows a configuration with ``64bitMMIOSizeGB = 1024``.
 
 .. tip::
-   Scale the MMIO aperture value proportionally when you assign fewer than eight GPUs to the VM.
+   Scale the MMIO aperture value to match the number of GPUs assigned to the VM, following the product assignment rules above.
 
-Assign MI350P GPUs to the virtual machine
------------------------------------------
+Assign Instinct GPUs to the virtual machine
+-------------------------------------------
 
-With the VM powered off and MMIO parameters configured, open the VM edit window and complete the following steps:
+With the VM powered off and MMIO parameters configured, open the VM edit window and complete the following steps. Follow the product assignment rules in :ref:`esxi-passthrough-supported-gpus`: assign GPUs individually for MI350P, or assign the full hive for MI350X and MI355X.
 
 #. On the **Virtual Hardware** tab, click **Add new device** and select **PCI Device**.
-#. In the **Device Selection** dialog, select the MI350P entry with **Access Type: Fixed DirectPath IO** and click **Select**.
+#. In the **Device Selection** dialog, select the Instinct GPU entry with **Access Type: Fixed DirectPath IO** and click **Select**.
 #. Confirm the added GPU appears in the Virtual Hardware list as a PCI device with **Access Type: Fixed DirectPath IO**.
 #. Repeat the previous two steps for each additional GPU you want to assign to the VM.
 #. Save the configuration.
@@ -261,7 +269,7 @@ With the VM powered off and MMIO parameters configured, open the VM edit window 
    Add a PCI Device from the **Add new device** menu. On the **Virtual Hardware** tab, open **ADD NEW DEVICE → Other Devices → PCI Device**.
 
 .. figure:: ../../images/mi350p-esxi-vm-select-gpu.png
-   :alt: Device Selection dialog showing MI350P Fixed DirectPath IO option
+   :alt: Device Selection dialog showing Instinct GPU Fixed DirectPath IO option
    :align: center
    :width: 800px
    :name: mi350p-esxi-vm-select-gpu
@@ -269,12 +277,12 @@ With the VM powered off and MMIO parameters configured, open the VM edit window 
    Select the GPU (**Fixed DirectPath IO**) in the Device Selection dialog. Choose the device entry with **Access Type: Fixed DirectPath IO** (not Dynamic DirectPath IO) and click **Select**.
 
 .. figure:: ../../images/mi350p-esxi-vm-gpu-assigned.png
-   :alt: Edit Settings dialog showing MI350P PCI device assigned with Fixed DirectPath IO
+   :alt: Edit Settings dialog showing Instinct GPU PCI device assigned with Fixed DirectPath IO
    :align: center
    :width: 800px
    :name: mi350p-esxi-vm-gpu-assigned
 
-   MI350P PCI device assigned to the VM (**Fixed DirectPath IO**). The Virtual Hardware list shows the device bus, device, and function (BDF), manufacturer, and **Access Type: Fixed DirectPath IO**. Repeat for each additional GPU.
+   Instinct GPU PCI device assigned to the VM (**Fixed DirectPath IO**). The Virtual Hardware list shows the device bus, device, and function (BDF), manufacturer, and **Access Type: Fixed DirectPath IO**. Repeat for each additional GPU you want to assign to this VM.
 
 Verify GPU detection in the guest
 ----------------------------------
@@ -301,6 +309,6 @@ Start the VM again. Once the VM has booted successfully, SSH into it and verify 
    :width: 800px
    :name: mi350p-esxi-guest-lspci-gpu
 
-   Verify GPU detection inside the guest. Running ``lspci -d 1002:`` (or ``lspci | grep -i amd``) should list the MI350P GPU at the assigned PCI address. The ESXi UI may label the device class as **Processing accelerators**.
+   Verify GPU detection inside the guest. Running ``lspci -d 1002:`` (or ``lspci | grep -i amd``) should list the assigned Instinct GPU at the PCI address. The ESXi UI may label the device class as **Processing accelerators**.
 
-If the MI350P device or devices appear in ``lspci`` output, the passthrough configuration is successful. Proceed to :doc:`Install ROCm and the AMD GPU driver <install-rocm>` to install the AMDGPU driver and ROCm components in the guest.
+If the assigned device or devices appear in ``lspci`` output, the passthrough configuration is successful. Proceed to :doc:`Install ROCm and the AMD GPU driver <install-rocm>` to install the AMDGPU driver and ROCm components in the guest.
