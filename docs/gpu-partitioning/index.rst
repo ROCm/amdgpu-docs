@@ -72,6 +72,12 @@ Device Documentation
 GPU virtualization
 ^^^^^^^^^^^^^^^^^^
 
-For GPU passthrough on VMware ESXi (as opposed to bare-metal partitioning), see :doc:`AMD Instinct MI350P on VMware ESXi <../virtualization/esxi/mi350p/index>`.
+Partitioning modes also appear in some passthrough and SR-IOV deployments. See `GPU virtualization support <https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html#gpu-virtualization-support>`_ and `GPU partitioning support <https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html#gpu-partitioning-support>`_ in the ROCm compatibility matrix for validated combinations.
+
+Setup guides:
+
+- **Passthrough:** :doc:`GPU passthrough on VMware ESXi <../virtualization/esxi/passthrough/index>` and :doc:`GPU passthrough on KVM <../virtualization/kvm/passthrough/index>`
+- **SR-IOV (MxGPU):** `AMD Instinct Virtualization Driver <https://instinct.docs.amd.com/projects/virt-drv/en/latest/>`_
+- **Hub:** :doc:`AMD GPU virtualization <../virtualization/index>`
 
 Start with this index page to assess compatibility, then follow device-specific documentation to implement and validate GPU partitioning configurations in your cluster or platform.

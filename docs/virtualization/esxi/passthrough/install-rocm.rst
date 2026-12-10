@@ -1,11 +1,11 @@
 .. meta::
-   :description: Install ROCm and the AMD GPU driver in an Ubuntu 24.04 guest VM after MI350P GPU passthrough on ESXi.
-   :keywords: AMD, MI350P, ROCm, AMDGPU, ESXi, guest install, Ubuntu 24.04, Secure Boot, amd-smi
+   :description: Install ROCm and the AMD GPU driver in an Ubuntu 24.04 guest VM after Instinct GPU passthrough on ESXi.
+   :keywords: AMD, Instinct, ROCm, AMDGPU, ESXi, guest install, Ubuntu 24.04, Secure Boot, amd-smi, MI350P, MI350X
 
 Install ROCm and the AMD GPU driver in the guest
 =================================================
 
-After you :doc:`assign MI350P GPUs to the Ubuntu guest <ubuntu-guest-setup>` and :doc:`verify GPU detection <ubuntu-guest-setup>` with ``lspci``, install :doc:`ROCm <rocm-install-on-linux:install/quick-start>` and the :doc:`AMD GPU driver on Ubuntu 24.04 <../../../install/detailed-install/package-manager/package-manager-ubuntu>` in the guest operating system.
+After you :doc:`assign Instinct GPUs to the Ubuntu guest <ubuntu-guest-setup>` and :doc:`verify GPU detection <ubuntu-guest-setup>` with ``lspci``, install :doc:`ROCm <rocm-install-on-linux:install/quick-start>` and the :doc:`AMD GPU driver on Ubuntu 24.04 <../../../install/detailed-install/package-manager/package-manager-ubuntu>` in the guest operating system.
 
 Install ROCm in the guest
 --------------------------
@@ -56,7 +56,7 @@ Upon installing the driver, the first ``modprobe`` might fail depending on Secur
 Verify driver installation
 ---------------------------
 
-After installation completes, verify that the AMDGPU driver loaded and the MI350P device is accessible:
+After installation completes, verify that the AMDGPU driver loaded and the assigned Instinct GPU is accessible:
 
 .. tab-set::
 
@@ -75,4 +75,4 @@ After installation completes, verify that the AMDGPU driver loaded and the MI350
             BDF: 0000:XX:00.0
             ...
 
-If ``amd-smi list`` reports the assigned MI350P device or devices, the passthrough and driver installation workflow is complete.
+If ``amd-smi list`` reports the assigned device or devices, the passthrough and driver installation workflow is complete.
