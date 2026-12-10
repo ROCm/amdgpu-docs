@@ -1011,3 +1011,8 @@ uncheck
 unchecking
 vm
 vmfs
+AGFHC
+SOS
+TLB
+VAST
+roctwitch
